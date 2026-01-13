@@ -23,5 +23,17 @@ Topic: air_quality_raw  TopicId: pfmHA5KCQ0OsdcKf3DYjNA PartitionCount: 3       
 
 4. Get you API key from the WAQI website and save it in a .env file 
 
-5. Install dependencies in requirement.txt in your local
+5. Confirm that producer is actually producing logs 
+`docker compose logs --tail 50 producer`
+
+To go into kafka CLI - 
+`docker exec -it realtime-airquality-pipeline-kafka-1 bash`
+
+List all topics - 
+`kafka-topics --bootstrap-server kafka:9092 --list`
+
+Describe a topic  -
+`kafka-topics --bootstrap-server kafka:9092 --describe --topic <topic name>`
+
+
 
